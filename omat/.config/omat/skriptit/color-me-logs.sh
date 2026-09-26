@@ -37,6 +37,7 @@ function main() {
             elif [ "$OPTARG" == "liberty" ];    then mode="liberty"
             elif [ "$OPTARG" == "rpi" ];        then mode="rpi"
             elif [ "$OPTARG" == "ocp-build" ];  then mode="ocp-build"
+            elif [ "$OPTARG" == "dynatrace" ];  then mode="dynatrace"
             else fail "Unkown mode '$OPTARG'!"
             fi
             ;;
@@ -54,9 +55,11 @@ function main() {
 
     d="[/\.\-]" ## date delimiter
     t="[\.:]"   ## time delimiter
-    timeStamp="[0-9]{1,2}${d}[0-9]{1,2}${d}[0-9]{4} [0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{0,6}"
+    ## varsin salliva reg exp, joko normi aikaliema tai tyypillinen json-aikaleima
+    tzOffset="\-?\+?[0-9]{0,2}${t}?[0-9]{0,2}Z?"
+    timeStamp="[0-9]{1,4}${d}[0-9]{1,2}${d}[0-9]{1,4} [0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{0,6}$tzOffset"
 
-    if [ "$mode" == "defaul" ]; then
+    if [ "$mode" == "default" ]; then
         INFO=" INFO "
         DEBUG=" DEBUG "
         TRACE=" TRACE "
@@ -97,7 +100,15 @@ function main() {
         TRACE=" DIGEST\$"
         INFO=" PUSH\$"
         FATAL=" ERROR: "
-        timeStamp="[0-9]{4}${d}[0-9]{1,2}${d}[0-9]{1,2}T[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{3,9}Z"
+        timeStamp="[0-9]{4}${d}[0-9]{1,2}${d}[0-9]{1,2}T[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{3,9}$tzOffset"
+    elif [ "$mode" == "dynatrace" ]; then
+        DEBUG='"DEBUG"'
+        WARN='"WARN"'
+        ERROR='"ERROR"'
+        TRACE='"TRACE"'
+        INFO='"INFO"'
+        FATAL='"FATAL"'
+        timeStamp="\"[0-9]{4}${d}[0-9]{1,2}${d}[0-9]{1,2}T[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{1,2}${t}[0-9]{3,9}$tzOffset\""
     fi
 
         ##                              VÄRIT JA EFEKTIT
@@ -113,12 +124,12 @@ function main() {
         ##
 
       GREP_COLORS="mt=0;94" grep --line-buffered --color=always -a -E -e "$timeStamp" -e "**" 2> /dev/null \
-    | GREP_COLORS="mt=1;32" grep --line-buffered --color=always -a -E -e "$INFO"  -e "**" 2> /dev/null \
-    | GREP_COLORS="mt=0;32" grep --line-buffered --color=always -a -E -e "$DEBUG" -e "**" 2> /dev/null \
-    | GREP_COLORS="mt=2;32" grep --line-buffered --color=always -a -E -e "$TRACE" -e "**" 2> /dev/null \
-    | GREP_COLORS="mt=1;33" grep --line-buffered --color=always -a -E -e "$WARN"  -e "**" 2> /dev/null \
-    | GREP_COLORS="mt=1;31" grep --line-buffered --color=always -a -E -e "$ERROR" -e "**" 2> /dev/null \
-    | GREP_COLORS="mt=1;31" grep --line-buffered --color=always -a -E -e "$FATAL" -e "**" 2> /dev/null
+    | GREP_COLORS="mt=1;32" grep --line-buffered --color=always -a -E -e "$INFO"      -e "**" 2> /dev/null \
+    | GREP_COLORS="mt=0;32" grep --line-buffered --color=always -a -E -e "$DEBUG"     -e "**" 2> /dev/null \
+    | GREP_COLORS="mt=2;32" grep --line-buffered --color=always -a -E -e "$TRACE"     -e "**" 2> /dev/null \
+    | GREP_COLORS="mt=1;33" grep --line-buffered --color=always -a -E -e "$WARN"      -e "**" 2> /dev/null \
+    | GREP_COLORS="mt=1;31" grep --line-buffered --color=always -a -E -e "$ERROR"     -e "**" 2> /dev/null \
+    | GREP_COLORS="mt=1;31" grep --line-buffered --color=always -a -E -e "$FATAL"     -e "**" 2> /dev/null
 }
 
 main "$@"

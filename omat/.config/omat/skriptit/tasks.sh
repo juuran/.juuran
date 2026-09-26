@@ -85,7 +85,7 @@ function printWithinScreenWithColors() {
   maxSize=$((SCREEN_MAX_WIDTH - SAFETY_FACTOR))
   spaceLeftForEndPart=$((maxSize - widthOfbeginningPart))
   [ $spaceLeftForEndPart -lt 0 ] && spaceLeftForEndPart=0
-  
+
   if [ "$isGatherValuesForAutocomplete" == true ] && [ "$isCacheUsable" == false ] && \
      [ "$isNormalOutputRendered" == false ] && [ "$COLORFUL_AUTOCOMPLETE" == false ]; then
     local cbColor=""; local NO_COLOR=""; local textColor=""; FNAME="";
@@ -112,7 +112,7 @@ function printMatching() {
   local offset="$3"
   [ -n "$4" ] && local cbColor="$4"   || cbColor="$NO_COLOR"
   [ -n "$5" ] && local textColor="$5" || textColor="$cbColor"
-  
+
   shopt -s lastpipe  ## <- tämä vaaditaan tai muuten muutos näkyisi vain alishellissä (jonka pipe luo ja) joka exittaa
   grep -rEn --color=never --regexp="$regexp" $SEARCH_PATH | while read -r task; do
       tasks+=( "$task" )
@@ -121,7 +121,7 @@ function printMatching() {
 
   for task in "${tasks[@]}"; do
     local taskText; taskText="$(echo $task | cut -d : -f 3-)"
-    
+
     if    [ "$isGatherValuesForAutocomplete" == false ] && [ "$displayFilePath" == false ]; then  ## default
       file="$(echo $task | cut -d : -f 1 | xargs -L 1 basename)"
     elif  [ "$isGatherValuesForAutocomplete" == false ] && [ "$displayFilePath" == true ]; then
@@ -180,10 +180,10 @@ function editNote() {
   local size="${#FILES_FOR_AUTOCOMPLETE[@]}"
   [ "$index" -ge $size ] && fail "Annettu indeksi on liian suuri!"
   [ "$index" -lt 0 ] && fail "Annettu indeksi ei voi olla alle yhden!"
-  
+
   local fileWithRow="${FILES_FOR_AUTOCOMPLETE[$index]}"
   local komento=""
-  
+
   if [ "$EDITOR_IS_SUBL" == true ] && command -v /bin/subl &> /dev/null; then
     komento="subl $fileWithRow"
   else
@@ -191,7 +191,7 @@ function editNote() {
     local file; file="$(echo $fileWithRow | cut -d : -f 1)"
     komento="nano -l +$row $file"
   fi
-  
+
   echo "$komento"
   $komento
   return 0  ## Palautetaan onnistunut suoritus vaikka komento feilaisikin (esim. editori ei asennettuna)
@@ -243,9 +243,9 @@ for arg in "$@"; do
     if  [ "$arg" == "edit" ]; then
       isEditNotes=true
       [ -z "$2" ] && fail "Editointi vaatii aina argumentin, joka on indeksinumero joka viittaa johonkin merkintään."
-      
+
       ! [[ $2 =~ ^[0-9]+$ ]] && fail "Argumentti '$2' saa sisältää vain numeromerkkejä!"
-      
+
       indexToEditZsh="$(( 10#$2 ))"  ## erikoiskäsittely jos joukossa esim. "08" tyylisiä numeroita, jotka oikeasti oktaalilukuja
       [ "$indexToEditZsh" -eq "$indexToEditZsh" ] || fail "Muokattavan muistiinpanon viitteen on oltava numero."
       break;
@@ -294,7 +294,7 @@ function main() {
   [ "$isCacheUsable" == false ] && writeToCache
   [ "$isEditNotes" == true ] && editNote && exit 0
   [ "$isGatherValuesForAutocomplete" == true ] && displayResultsForAutocomplete
-    
+
   exit 0
 
 }

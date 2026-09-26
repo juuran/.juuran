@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 #compdef git-log.sh
 
 if [[ -n "$ZSH_VERSION" ]]; then
@@ -6,7 +5,8 @@ if [[ -n "$ZSH_VERSION" ]]; then
 
     function _anna_git_haarat() {
         haarat=()
-        if command -v git &> /dev/null; then
+        ## katsotaan, että ollaan varmasti git projektissa
+        if command git rev-parse --git-dir &> /dev/null; then
             ## Tällaisella loitsulla zsh:ssä otetaan taulukko joka katkaistu \n kohdalta:
             IFS=$'\n' haarat=( $(git branch --format='%(refname:short)') )
         fi
@@ -33,7 +33,7 @@ else
         local currentArgIndex="$COMP_CWORD"
 
         if [[ "$currentArgIndex" -eq 1 ]]; then
-            if command -v git &> /dev/null; then
+            if command git rev-parse --git-dir &> /dev/null; then
                 git_branches="$(git branch --format='%(refname:short)')"
             fi
             setCompletion "$git_branches --all --show-current"

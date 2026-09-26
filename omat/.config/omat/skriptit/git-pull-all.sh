@@ -44,7 +44,7 @@ runGitCommand() {
     $doToAll
     echo -e "** <---  Exiting '$shortPath' **\n\n"
     cd .. || fail "Couldn't cd out of subdir"
-  
+
   else
   ## Run git pull (the default)
     local currentBranch
@@ -153,7 +153,7 @@ main() {
       fail "** Out of all the projects, $failures failed. Exiting with error. Run without parallel processing to get clearer logs! **" 1
     else
       [ $runCustomCommand == true ] || [ $onlyFetch == true ] && echo -e "\n** All projects processed successfully! **" || \
-      echo -e "\n** All projects were pulled successfully! **"  
+      echo -e "\n** All projects were pulled successfully! **"
   fi
 
 }

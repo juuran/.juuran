@@ -203,7 +203,7 @@ if [ "$USER" = c945fvc ]; then
     export EDITOR_IS_SUBL=false
     export LV_COMPACT_MODE=false
     export LV_CACHE_VALID_SECONDS=1
-    export LV_TWO_ROW_MODE=false
+    export LV_TWO_ROW_MODE=true
 
     if command -v tkn 1> /dev/null 2> /dev/null; then
         source <(tkn completion zsh)
@@ -221,7 +221,6 @@ if [ "$USER" = c945fvc ]; then
     done
 
     ## värityksiä
-    local grayMore grayDoor
     grayMore='fg=244'
     grayDoor='fg=242'
     ZSH_HIGHLIGHT_STYLES[comment]=$grayDoor
@@ -232,6 +231,10 @@ if [ "$USER" = c945fvc ]; then
 
     ## asetettava JAVA_HOME, mutta käyttäen vaihda-java tekemää 'default' linkkiä
     export JAVA_HOME=$(readlink -f /usr/lib/jvm/default)
+
+    ## tämä on super kätsä, mutta tarttee asennetuks 'source-highlight' nimisen paketin!
+    export LESSOPEN="| /usr/bin/src-hilite-lesspipe.sh %s"
+    export LESS=' -R '
 
 # elif [ "$USER" = juuran ]; then  ## win (wsl2) - SÄILYTETÄÄN siltä varalta että joskus taas muutan mieleni... (niinkin ON käynyt, usko tai älä)
 #     ## Näillä taikasanoilla saadaan winkkari ymmärtämään, missä pwd:ssä (winkkarissa CWD) kulloinkin

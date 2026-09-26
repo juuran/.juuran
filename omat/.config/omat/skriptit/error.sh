@@ -10,7 +10,7 @@ function error() {
     elif [[ "$*" == "\n"* ]]; then
         kaikki="$*"  ## oma muutttuja, että voidaan pätkäistä \n merkki alusta pois ettei tule tuplana
         >&2 echo -e "\n$(basename "$0"): ${kaikki:2}"
-    else 
+    else
         >&2 echo -e "$(basename "$0"): $*"
     fi
 }

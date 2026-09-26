@@ -80,12 +80,12 @@ main() {
     if [ "$isBuild" == true ]; then
         if [ "$isSkipTests" == true ]
             then
-                echo "tehdään ${puhdas}buildi ilman testejä..."
-                echo "(    suoritetaan:   mvn -e $clean install -DskipTests    )"
+                echo -e "tehdään ${puhdas}buildi ilman testejä..."
+                echo -e "(    suoritetaan:   mvn -e $clean install -DskipTests    )\n"
                 mvn -e $clean install -DskipTests || fail "\nmaven build epäonnistui!"
-            else 
-                echo "tehdään ${puhdas}buildi..."
-                echo "(    suoritetaan:   mvn -e $clean install    )"
+            else
+                echo -e "tehdään ${puhdas}buildi..."
+                echo -e "(    suoritetaan:   mvn -e $clean install    )\n"
                 mvn -e $clean install || fail "\nmaven build epäonnistui!"
         fi
         echo -e "maven build onnistui!"
@@ -94,7 +94,7 @@ main() {
     [ "$isDontRunLiberty" == true ] && exit 0
 
     echo -e "\nkäynnistetään open liberty..."
-    echo "(    suoritetaan:   mvn -pl "$earPath" -e -P local liberty:$mode    )"
+    echo -e "(    suoritetaan:   mvn -pl "$earPath" -e -P local liberty:$mode    )\n"
     sleep 0.5
     mvn -pl "$earPath" -e -P local liberty:$mode
 }

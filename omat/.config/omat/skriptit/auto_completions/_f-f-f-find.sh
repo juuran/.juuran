@@ -10,7 +10,7 @@
 ##
 ## ERI SPECIT
 ## spec
-##  n:message:action    n:näs normi argumentti 
+##  n:message:action    n:näs normi argumentti
 ##  n::message:action   kahdella kaksoipisteellä argumentti on valinnainen
 ##  :message:action     seuraava argumentti järjestyksessä, joka päätellään (numeroita ei tarvi ollenkaan)
 ##  *:message:action    en tiedä virallisesti, mutta tätä näyttäisi voivan tarjota uudestaan vaikka jo kirjoitettu
@@ -27,8 +27,8 @@
 ## HUOM! Kriittistä käyttää : merkkiä optspecin perässä jos argumentti pakollinen! Kuuluvat yhteen.
 ##  :message:action     tämä optioargumentti on pakollinen
 ##  ::message:action    tämä optioargumentti on vapaahtoinen
-##  
-##  
+##
+##
 
 depthsOfHades='(0 1 2 3 4 5 6 7 8 9 99)'
 

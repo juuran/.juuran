@@ -24,7 +24,7 @@ _tasks_ehdotukset() {
     ;;
   *)
     case $words[1] in
-    
+
     edit)
       ## Tällaisella loitsulla zsh:ssä otetaan taulukko joka katkaistu \n kohdalta:
       IFS=$'\n' raakaData=($($SKRIPTIT_POLKU/tasks.sh autocomplete_edit))

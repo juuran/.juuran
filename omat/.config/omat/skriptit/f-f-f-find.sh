@@ -14,14 +14,14 @@ printHelp() {
   echo "f-f-f-find.sh - find for humans (v.1.03)"
   echo ""
   echo "Uses find to look for files by filename recursively. Cannot access files outside privileges of current user."
-  echo 
+  echo
   echo "Usage:"
   echo "  f-f-f-find.sh [OPTION]... \"ARG1\"        find files with \"ARG1\" content from current directory"
   echo "  f-f-f-find.sh [OPTION]... \"ARG1\" ARG2   find files with \"ARG1\" content from \"ARG2\" directory (only one path allowed!)"
   echo
   echo "    ARG1:   >> search term <<"
   echo "    ARG2:   >> path to start from <<"
-  echo 
+  echo
   echo "Options (must be spelled out before "ARG1"):"
   echo "  -h, --help  prints this help"
   echo "  -i          make case significant, by default case is ignored"
@@ -95,7 +95,7 @@ findIt() {
       if [[ "$term" == *"*"* ]];  ## *1
         then
           find "$path" -$type "*$term*" $maxdepth $l 2> /dev/null | less -FRM$X $iCLess  ## *2
-        
+
         else
           outputHeight=$(find "$path" -$type "*$term*" $maxdepth $l 2> /dev/null | wc -l)
           if [ $outputHeight -gt $screenHeight ]
@@ -103,7 +103,7 @@ findIt() {
             else find "$path" -$type "*$term*" $maxdepth $l 2> /dev/null  ## *3
           fi
       fi
-    
+
     else
       if [[ "$term" == *"*"* ]];
         then

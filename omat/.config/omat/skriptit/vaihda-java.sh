@@ -17,10 +17,10 @@ noOfArgs=$#
 
 
 function vaihda_java() {
-    
+
 
     local defaultJava java17 java25 javaToSet versioNimi
-    
+
     defaultJava=/usr/lib/jvm/default
     java17=/usr/lib/jvm/java-17-openjdk-17.0.20.0.8-1.2.el9.x86_64
     java25=/usr/lib/jvm/java-25-openjdk

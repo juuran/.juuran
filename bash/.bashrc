@@ -158,5 +158,4 @@ if [ "$USER" = c945fvc ] || [ $USER = juuran ] || [ $USER = juuso ]; then
 
     ## asetettava JAVA_HOME, mutta käyttäen vaihda-java tekemää 'default' linkkiä
     export JAVA_HOME=$(readlink -f /usr/lib/jvm/default)
-
 fi

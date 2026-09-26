@@ -6,4 +6,3 @@ _arguments -s \
     '-f[fetch only (using --all --prune) instead of pull (fetch + merge)]' \
     '-d[do; can be used for any custom commands and is run in all subdirectories]' \
     '-s[skips the path specified]'
-    

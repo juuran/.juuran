@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 #compdef git-modified-branches.sh
 
 if [[ -n "$ZSH_VERSION" ]]; then
