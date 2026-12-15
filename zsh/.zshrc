@@ -113,6 +113,9 @@ elif [ "$HOST" = fedora ]; then
 elif [ "$USER" = ubuntu ]; then   ## rpi
     plugins=(git-aliax sudo zsh-autosuggestions zsh-syntax-highlighting)
 
+elif [ "$USER" = juuran ]; then    ## oma liinuxini
+    plugins=(git-aliax sudo zsh-syntax-highlighting zsh-autosuggestions jsontools dnf ollama)
+
 ## defaultti
 else                              ## muut (esim. vilman kone)
     plugins=(git-aliax sudo zsh-autosuggestions zsh-syntax-highlighting)
@@ -270,6 +273,9 @@ elif [ "$USER" = juuran ]; then
 
     export LV_COMPACT_MODE=false
     export LV_TWO_ROW_MODE=false
+
+    ## llama kokeiluun
+    export PATH=$HOME/.local/bin:$PATH
 
 elif [ "$USER" = vilmasilvennoinen ]; then
     typeset -g ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=246'
