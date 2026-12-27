@@ -114,7 +114,7 @@ elif [ "$USER" = ubuntu ]; then   ## rpi
     plugins=(git-aliax sudo zsh-autosuggestions zsh-syntax-highlighting)
 
 elif [ "$USER" = juuran ]; then    ## oma liinuxini
-    plugins=(git-aliax sudo zsh-syntax-highlighting zsh-autosuggestions jsontools dnf ollama)
+    plugins=(git-aliax sudox zsh-syntax-highlighting zsh-autosuggestions jsontools dnf ollama)
 
 ## defaultti
 else                              ## muut (esim. vilman kone)

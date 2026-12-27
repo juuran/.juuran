@@ -131,7 +131,7 @@ else
     export EDITOR='nano -lci'
 fi
 
-## Svidduun se non-breaking space
+## käyttäjäkohtaiset setit
 if [ "$USER" = c945fvc ] || [ $USER = juuran ] || [ $USER = juuso ]; then
     ## omien skriptien polku
     export NOTES_PATH="/home/c945fvc/notes"
@@ -158,4 +158,5 @@ if [ "$USER" = c945fvc ] || [ $USER = juuran ] || [ $USER = juuso ]; then
 
     ## asetettava JAVA_HOME, mutta käyttäen vaihda-java tekemää 'default' linkkiä
     export JAVA_HOME=$(readlink -f /usr/lib/jvm/default)
+
 fi
