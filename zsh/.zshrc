@@ -276,6 +276,9 @@ elif [ "$USER" = juuran ]; then
 
     ## llama kokeiluun
     export PATH=$HOME/.local/bin:$PATH
+    # ... ja opencode
+    export PATH=/home/juuran/.opencode/bin:$PATH
+
 
 elif [ "$USER" = vilmasilvennoinen ]; then
     typeset -g ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=246'
